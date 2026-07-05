@@ -61,7 +61,7 @@ export const EditModal = memo(() => {
           value !== ""
         ) {
           setDomainError(
-            "Please enter a valid domain (e.g., example.com or subdomain.example.com)"
+            "Please enter a valid domain (e.g., example.com or subdomain.example.com)",
           );
         } else {
           setDomainError("");
@@ -78,7 +78,7 @@ export const EditModal = memo(() => {
         }));
       }
     },
-    []
+    [],
   );
 
   const onSubmit = useCallback(async () => {
@@ -95,7 +95,7 @@ export const EditModal = memo(() => {
       !localhostRegex.test(data.domain)
     ) {
       return toast.error(
-        "Please enter a valid domain (e.g., example.com or subdomain.example.com)"
+        "Please enter a valid domain (e.g., example.com or subdomain.example.com)",
       );
     }
 
