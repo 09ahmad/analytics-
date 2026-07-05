@@ -85,8 +85,7 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "Content-Type, Authorization",
 };
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-export async function OPTIONS(request: NextRequest) {
+export async function OPTIONS(_request: NextRequest) {
   return NextResponse.json({}, { headers: corsHeaders });
 }
 

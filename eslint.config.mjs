@@ -44,12 +44,29 @@ const eslintConfig = [
       "fixtures/**",
       "test/fixtures/**",
       "__mocks__/**",
-      "tsconfig.json"
+      "tsconfig.json",
+
+      // Public scripts (compiled/vendored, not linted as source)
+      "public/**/*.js",
     ],
   },
   {
     rules: {
-      "no-unused-vars": "warn",
+      // Disable the base rule — it fires incorrectly on TS files alongside
+      // @typescript-eslint/no-unused-vars and produces duplicate/wrong reports
+      "no-unused-vars": "off",
+
+      // Use the TypeScript-aware version as a warning only
+      // (matches original project intent; errors block commits)
+      "@typescript-eslint/no-unused-vars": [
+        "warn",
+        {
+          // Allow unused vars/args if they start with _ (intentionally unused)
+          argsIgnorePattern: "^_",
+          varsIgnorePattern: "^_",
+          caughtErrorsIgnorePattern: "^_",
+        },
+      ],
     },
   },
 ];

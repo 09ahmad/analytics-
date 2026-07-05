@@ -10,13 +10,16 @@
     "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,md}\"",
     "lint:fix": "eslint --fix \"**/*.{js,jsx,ts,tsx}\"",
     "postinstall": "prisma generate",
-    "prepare": "husky"
+    "prepare": "husky",
+    "prisma:generate": "prisma generate",
+    "prisma:push": "prisma db push",
+    "prisma:migrate": "prisma migrate deploy",
+    "prisma:studio": "prisma studio"
   },
   "lint-staged": {
-    "**/*.{js,json}": [
+    "**/*.{js,jsx,ts,tsx}": [
       "pnpm run format",
-      "pnpm run lint:fix",
-      "git add"
+      "pnpm run lint:fix"
     ]
   },
   "dependencies": {

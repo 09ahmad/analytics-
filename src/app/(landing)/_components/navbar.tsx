@@ -1,10 +1,8 @@
 "use client";
 
-import AnimationContainer from "@/components/globals/animation-container";
 import Wrapper from "@/components/globals/wrapper";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
-import { Github } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -29,21 +27,6 @@ const Navbar = () => {
               </span>
             </Link>
           </motion.div>
-
-          <AnimationContainer animation="fadeLeft" delay={0.1}>
-            <div className="flex items-center gap-x-4">
-              <Link
-                href="https://github.com/Mihir2423/analytics"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <button className="flex items-center gap-2 bg-gradient-to-b from-[#834747] via-[#a05151] to-[#893e3e] px-4 py-1 rounded-md text-white text-sm">
-                  <Github size={16} />
-                  Star us on GitHub
-                </button>
-              </Link>
-            </div>
-          </AnimationContainer>
         </Wrapper>
       </div>
     </header>
